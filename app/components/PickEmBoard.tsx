@@ -458,25 +458,25 @@ export async function exportPDF(options?: { elementId?: string; filenamePrefix?:
 
 /*******************************************************************************************/
 //  Week 12 fallback schedule
- const WEEK12_GAME_ORDER = [
+
+const WEEK12_GAME_ORDER = [
   "GB@LAR",
   "CHI@DET",
   "PHI@DAL",
   "KC@BUF",
   "DEN@PIT",
   "NO@CIN",
-  "NYG@IND",
+  "LV@CLE",   // Corrected position
+  "NYG@IND",  // Corrected position
   "NYJ@MIA",
   "ATL@MIN",
   "BAL@HOU",
   "TEN@JAX",
-  "NE@LAC",
   "WAS@ARI",
   "SEA@SF",
-  "LV@CLE",
+  "NE@LAC",
   "CAR@TB",
 ] as const;
-
 
 function normalizeTeamAbbr(value: string | null | undefined) {
   if (!value) return "";
