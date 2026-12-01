@@ -478,6 +478,28 @@ const WEEK12_GAME_ORDER = [
   "CAR@TB",
 ] as const;
 
+/**
+const WEEK1_GAME_ORDER = [
+  "NE@SEA",
+  "SF@LAR",
+  "ATL@PIT",
+  "BAL@IND",
+  "BUF@HOU",
+  "CHI@CAR",
+  "CLE@JAX",
+  "TB@CIN",
+  "NO@DET",
+  "NYJ@TEN",
+  "ARI@LAC",
+  "GB@MIN",
+  "MIA@LV",
+  "WAS@PHI",
+  "DAL@NYG",
+  "DEN@KC",
+] as const;
+
+ */
+
 function normalizeTeamAbbr(value: string | null | undefined) {
   if (!value) return "";
   const abbr = value.toUpperCase();
@@ -735,10 +757,10 @@ export default function PickemTracker() {
         <div className="text-center text-4xl font-semibold text-yellow-300 dark:text-yellow-500 mb-1">
           Total Players: {initialPlayers.length}
         </div>
-        {/* Winner - Adjust on Monday to display user, comment out on Wednesday*/}
+        {/* Winner - Adjust on Monday to display user, comment out on Wednesday 🏈🏈🏈🏈🏈🏈🏈  */}
         {isFinalGameDone && winners.length > 0 && (
-          <div className="text-center mt-4 text-3xl font-bold text-green-300 dark:text-green-400">
-          🏈🏈🏈🏈🏈🏈🏈 {/* 🏆 winners.map((p) => p.name).join(", ")*/} 
+          <div className="text-center mt-4 text-4xl font-bold text-green-300 dark:text-green-400">
+          🏆  { winners.map((p) => p.name).join(", ")} 
           </div>
         )}
 
