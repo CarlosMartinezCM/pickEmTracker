@@ -75,102 +75,32 @@ type LeaderboardPlayer = Player & { correct: number; wrong: number; rank: number
 const confirmedResults: (string | null)[] = [
 ];
 
-// Week 12 2026
+// Week 13 2026
 const initialPlayers: Player[] = [
 {
   name: "Carlos",
-  picks: ["LAR","DET","DAL","BUF","PIT","CIN","CLE","IND","NYJ","MIN","BAL","JAX","WAS","SEA","NE","CAR"],
-  tiebreaker: 37,
+  picks: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+  tiebreaker: 100,
 },
-
-{
-  name: "Curt",
-  picks: ["GB","CHI","DAL","BUF","DEN","CIN","CLE","NYG","NYJ","MIN","HOU","JAX","WAS","SF","NE","TB"],
-  tiebreaker: 45,
-},
-
-{
-  name: "Coop",
-  picks: ["GB","CHI","DAL","BUF","DEN","CIN","CLE","NYG","MIA","ATL","HOU","JAX","WAS","SEA","NE","CAR"],
-  tiebreaker: 45,
-},
-
 {
   name: "Fay",
-  picks: ["LAR","DET","DAL","BUF","DEN","CIN","CLE","NYG","NYJ","MIN","HOU","JAX","WAS","SF","NE","TB"],
-  tiebreaker: 48,
+  picks: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+  tiebreaker: 100,
 },
-
-{
-  name: "Sumo",
-  picks: ["LAR","CHI","DAL","KC","DEN","CIN","CLE","NYG","NYJ","MIN","HOU","JAX","WAS","SF","LAC","TB"],
-  tiebreaker: 54,
-},
-
-{
-  name: "Edgar",
-  picks: ["LAR","DET","DAL","BUF","DEN","CIN","CLE","NYG","NYJ","MIN","HOU","JAX","WAS","SEA","NE","TB"],
-  tiebreaker: 44,
-},
-
-{
-  name: "Rios",
-  picks: ["GB","DET","PHI","BUF","DEN","CIN","CLE","IND","MIA","ATL","HOU","JAX","WAS","SF","NE","CAR"],
-  tiebreaker: 52,
-},
-
-{
-  name: "Jacob",
-  picks: ["LAR","DET","DAL","BUF","DEN","CIN","CLE","NYG","NYJ","MIN","HOU","JAX","WAS","SEA","LAC","TB"],
-  tiebreaker: 55,
-},
-
-{
-  name: "Oso",
-  picks: ["GB","DET","DAL","BUF","DEN","CIN","CLE","NYG","MIA","MIN","HOU","JAX","WAS","SEA","NE","TB"],
-  tiebreaker: 53,
-},
-
-{
-  name: "MadMax",
-  picks: ["LAR","DET","DAL","BUF","DEN","CIN","LV","NYG","NYJ","MIN","HOU","JAX","WAS","SF","NE","TB"],
-  tiebreaker: 56,
-},
-
-{
-  name: "ELE",
-  picks: ["LAR","CHI","DAL","BUF","PIT","CIN","CLE","NYG","NYJ","MIN","HOU","JAX","WAS","SF","NE","TB"],
-  tiebreaker: 47,
-},
-
-{
-  name: "NikGo",
-  picks: ["LAR","CHI","DAL","KC","DEN","CIN","CLE","NYG","NYJ","MIN","HOU","JAX","WAS","SF","LAC","TB"],
-  tiebreaker: 32,
-},
-
-{
-  name: "Bobby",
-  picks: ["LAR","DET","DAL","KC","DEN","CIN","CLE","NYG","NYJ","ATL","HOU","JAX","WAS","SF","LAC","CAR"],
-  tiebreaker: 45,
-},
-
 {
   name: "Flash",
-  picks: ["LAR","CHI","DAL","BUF","DEN","CIN","CLE","IND","NYJ","MIN","HOU","JAX","WAS","SEA","NE","CAR"],
-  tiebreaker: 36,
+  picks: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+  tiebreaker: 100,
 },
-
 {
-  name: "Danny",
-  picks: ["GB","CHI","DAL","BUF","DEN","CIN","CLE","NYG","NYJ","MIN","HOU","JAX","WAS","SEA","LAC","CAR"],
-  tiebreaker: 43,
+  name: "Curt",
+  picks: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+  tiebreaker: 100,
 },
-
 {
-  name: "Erick E",
-  picks: ["GB","DET","PHI","KC","DEN","CIN","CLE","NYG","MIA","MIN","HOU","JAX","WAS","SEA","LAC","CAR"],
-  tiebreaker: 42,
+  name: "Sumo",
+  picks: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+  tiebreaker: 100,
 },
 ];
 
@@ -457,48 +387,23 @@ export async function exportPDF(options?: { elementId?: string; filenamePrefix?:
  */
 
 /*******************************************************************************************/
-//  Week 12 fallback schedule
-
-const WEEK12_GAME_ORDER = [
-  "GB@LAR",
-  "CHI@DET",
-  "PHI@DAL",
-  "KC@BUF",
-  "DEN@PIT",
-  "NO@CIN",
-  "LV@CLE",   // Corrected position
-  "NYG@IND",  // Corrected position
-  "NYJ@MIA",
-  "ATL@MIN",
-  "BAL@HOU",
-  "TEN@JAX",
-  "WAS@ARI",
-  "SEA@SF",
-  "NE@LAC",
-  "CAR@TB",
+//  Week 13 fallback schedule
+const WEEK13_GAME_ORDER = [
+  "KC@LAR",
+  "DET@ATL",
+  "JAX@CHI",
+  "CIN@CLE",
+  "WAS@TEN",
+  "GB@NO",
+  "SF@NYG",
+  "LAC@TB",
+  "MIA@DEN",
+  "PHI@ARI",
+  "CAR@MIN",
+  "BUF@NE",
+  "HOU@PIT",
+  "DAL@SEA",
 ] as const;
-
-/**
-const WEEK1_GAME_ORDER = [
-  "NE@SEA",
-  "SF@LAR",
-  "ATL@PIT",
-  "BAL@IND",
-  "BUF@HOU",
-  "CHI@CAR",
-  "CLE@JAX",
-  "TB@CIN",
-  "NO@DET",
-  "NYJ@TEN",
-  "ARI@LAC",
-  "GB@MIN",
-  "MIA@LV",
-  "WAS@PHI",
-  "DAL@NYG",
-  "DEN@KC",
-] as const;
-
- */
 
 function normalizeTeamAbbr(value: string | null | undefined) {
   if (!value) return "";
@@ -559,7 +464,7 @@ export default function PickemTracker() {
 
     // Adjust weeks here  ****************************************************************************************
     //********************************************************************************************************** */
-    WEEK12_GAME_ORDER.forEach((key) => {
+    WEEK13_GAME_ORDER.forEach((key) => {
       const game = byGame.get(key);
 
       if (game) {
@@ -636,7 +541,7 @@ export default function PickemTracker() {
 
   // compute gameCount to keep header, winners row and table aligned
   //IMPORTANT, this is where the number of games is set!!!  ********************************************************************************
-  const gameCount = WEEK12_GAME_ORDER.length;
+  const gameCount = WEEK13_GAME_ORDER.length;
 
   // When scoreboardResults becomes available, map to results object
   useEffect(() => {
@@ -741,17 +646,22 @@ export default function PickemTracker() {
           Past Winners
         </a>
       </div>
-
+<div className="flex justify-center">
+  <a
+    href="/pickem-sheet"
+    className="px-3 py-2 text-center rounded-lg bg-blue-900 hover:bg-blue-800 text-white font-semibold"
+  >
+    Printable Weekly Pick'ems Sheet
+  </a>
+</div>
       <Card>
         <h1 className="text-6xl text-center font-bold mb-6 drop-shadow-lg">
-          🏈
           <span className="bg-gradient-to-r from-blue-300 via-blue-500 to-blue-700 bg-clip-text text-transparent">
             Pick'ems Tracker 2026
           </span>
-          🏈
         </h1>
         <h1 className="text-5xl text-center font-bold mb-6 text-gray-700 dark:text-gray-300">
-          Week 12
+          Week 13
         </h1>
         {/* Number of players */}
         <div className="text-center text-4xl font-semibold text-yellow-300 dark:text-yellow-500 mb-1">
@@ -760,7 +670,7 @@ export default function PickemTracker() {
         {/* Winner - Adjust on Monday to display user, comment out on Wednesday 🏈🏈🏈🏈🏈🏈🏈  */}
         {isFinalGameDone && winners.length > 0 && (
           <div className="text-center mt-4 text-4xl font-bold text-green-300 dark:text-green-400">
-          🏆  { winners.map((p) => p.name).join(", ")} 
+           { /*🏆winners.map((p) => p.name).join(", ")*/} 
           </div>
         )}
 
@@ -796,7 +706,7 @@ export default function PickemTracker() {
 
         {/* Final Winners Row */}
         <h2 className="text-2xl font-semibold text-center mb-2 text-gray-700 dark:text-gray-300">
-          Week 12 Games
+          Week 13 Games
         </h2>
         {mounted && scoreboardResults?.length ? (
           <div className="mt-2 mb-4 flex flex-wrap justify-center gap-2 text-xs font-bold text-blue-900 dark:text-blue-200">
