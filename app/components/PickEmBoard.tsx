@@ -696,14 +696,14 @@ export default function PickemTracker() {
           Past Winners
         </a>
       </div>
-<div className="flex justify-center">
-  <a
-    href="/pickem-sheet"
-    className="px-3 py-2 text-center rounded-lg bg-blue-900 hover:bg-blue-800 text-white font-semibold"
-  >
-    Printable Weekly Pick'ems Sheet
-  </a>
-</div>
+    <div className="flex justify-center">
+      <a
+        href="/pickem-sheet"
+        className="px-3 py-2 text-center rounded-lg bg-blue-900 hover:bg-blue-800 text-white font-semibold"
+     >
+       Printable Weekly Pick'ems Sheet
+      </a>
+    </div>
       <Card>
         <h1 className="text-6xl text-center font-bold mb-6 drop-shadow-lg">
           <span className="bg-gradient-to-r from-blue-300 via-blue-500 to-blue-700 bg-clip-text text-transparent">
@@ -895,13 +895,13 @@ export default function PickemTracker() {
                 key={idx}
                 className="border p-2 text-center font-bold border-blue-00"
               >
-                <div className="flex flex-col items-center gap-1 max-w-[180px]">
+                <div className="flex flex-col items-center gap-1 w-[100px] max-w-[100px]">
 
                   {/* Logos + Team Names */}
                   <div className="flex items-center justify-center gap-1 w-full text-center">
 
                     {/* Away Team */}
-                    <div className="flex items-center gap-0.5 min-w-[50px] max-w-[70px] justify-end">
+                    <div className="flex items-center gap-0.5 min-w-[40px] max-w-[60px] justify-end">
                       {m?.awayLogo && (
                         <img
                           src={m.awayLogo}
