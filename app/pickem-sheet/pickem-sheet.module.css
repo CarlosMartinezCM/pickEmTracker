@@ -1,16 +1,19 @@
+
 .page {
   min-height: 100vh;
   padding: 22px 16px 40px;
   background: #f3f4f6;
   color: #111827;
-  transition: background-color 200ms ease, color 200ms ease;
 }
+
+/* Darken ONLY the area surrounding the pick sheet */
 :global(.dark) .page {
   background: #111827;
   color: #f9fafb;
 }
+
 .toolbar {
-  width: min(760px, 100%);
+  width: min(820px, 100%);
   margin: 0 auto 14px;
   display: flex;
   align-items: center;
@@ -18,63 +21,81 @@
   gap: 12px;
   font-family: Arial, sans-serif;
 }
-.navLink { color: #1d4ed8; font-weight: 700; text-decoration: none; }
-:global(.dark) .navLink { color: #93c5fd; }
-.actions { display: flex; gap: 8px; }
+
+.navLink {
+  color: #1d4ed8;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+:global(.dark) .navLink {
+  color: #93c5fd;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
 .actionButton {
   border: 0;
   border-radius: 7px;
   padding: 9px 13px;
-  background: #2563eb;
-  color: white;
+  background: #1e3a8a;
+  color: #fff;
   font-weight: 700;
   cursor: pointer;
 }
-.actionButton:hover { background: #1d4ed8; }
+
+.actionButton:hover {
+  background: #1d4ed8;
+}
+
+/* Printable sheet ALWAYS stays white */
 .sheet {
   box-sizing: border-box;
-  width: min(760px, 100%);
+  width: min(820px, 100%);
   margin: 0 auto;
-  padding: 18px 26px 22px;
+  padding: 20px 30px 22px;
   background: #fff;
-  color: #111827;
-  border: 1px solid #bfdbfe;
-  border-radius: 12px;
-  box-shadow: 0 2px 12px rgba(30, 64, 175, .12);
+  color: #111;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, .10);
   font-family: Georgia, "Times New Roman", serif;
 }
-:global(.dark) .sheet {
-  background: #1f2937;
-  color: #f9fafb;
-  border-color: #1e40af;
-  box-shadow: 0 2px 14px rgba(0, 0, 0, .25);
+
+.sheetHeader {
+  text-align: center;
+  margin: 0 0 10px;
 }
-.sheetHeader { text-align: center; margin: 0 0 10px; }
+
 .sheetHeader h1 {
   margin: 0;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(29px, 6vw, 42px);
+  font-family: Rockwell, "Roboto Slab", Georgia, "Times New Roman", serif;
+  font-size: clamp(30px, 5.8vw, 48px);
   line-height: .98;
-  letter-spacing: -1.5px;
+  letter-spacing: -1.2px;
   font-weight: 1000;
   text-transform: uppercase;
-  color: #1e3a8a;
+  color: #050505;
 }
-:global(.dark) .sheetHeader h1 { color: #93c5fd; }
+
 .season {
-  font-size: clamp(30px, 5.5vw, 39px);
+  font-family: Rockwell, "Roboto Slab", Georgia, "Times New Roman", serif;
+  font-size: clamp(32px, 5.4vw, 43px);
   line-height: .98;
   font-weight: 1000;
-  color: #2563eb;
+  color: #111;
 }
-:global(.dark) .season { color: #60a5fa; }
+
 .weekPicker {
   display: flex;
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
   gap: 9px;
-  margin: 0 auto 14px;
+  margin: 0 auto 15px;
   padding: 9px 12px;
   border: 1px solid #bfdbfe;
   border-radius: 8px;
@@ -82,11 +103,7 @@
   color: #1e3a8a;
   font: 700 14px Arial, sans-serif;
 }
-:global(.dark) .weekPicker {
-  background: #172554;
-  color: #dbeafe;
-  border-color: #1d4ed8;
-}
+
 .weekPicker select {
   border: 1px solid #93c5fd;
   border-radius: 6px;
@@ -95,171 +112,307 @@
   color: #111827;
   font: inherit;
 }
-.weekPicker span { font-size: 12px; font-weight: 400; }
+
+.weekPicker span {
+  font-size: 12px;
+  font-weight: 400;
+}
+
 .columnHeading {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 94px;
+  grid-template-columns: minmax(0, 1fr) 96px;
   align-items: end;
-  padding: 0 2px 4px;
-  font-size: 19px;
+  padding: 0 2px 5px;
+  border-bottom: 2px solid #111;
+  font-size: 16px;
   font-weight: 900;
-  color: #1e40af;
+  color: #111;
 }
-:global(.dark) .columnHeading { color: #bfdbfe; }
-.columnHeading strong { text-align: center; white-space: nowrap; }
-.dayGroup { margin: 4px 0 9px; }
+
+.columnHeading strong {
+  text-align: center;
+  white-space: nowrap;
+}
+
+.dayGroup {
+  margin: 7px 0 10px;
+}
+
 .dayGroup h2 {
-  margin: 4px 0 4px 22px;
-  font-size: 19px;
+  margin: 5px 0 4px 20px;
+  font-size: 20px;
   line-height: 1.15;
   font-weight: 900;
-  color: #1d4ed8;
+  color: #111;
 }
-:global(.dark) .dayGroup h2 { color: #93c5fd; }
+
 .gameRow {
-  min-height: 34px;
+  min-height: 38px;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 30px minmax(0, 1fr) 94px;
+  grid-template-columns: minmax(0, 1fr) 30px minmax(0, 1fr) 96px;
   align-items: center;
-  column-gap: 5px;
+  column-gap: 7px;
   font-size: 17px;
-  line-height: 1.2;
-  border-bottom: 1px solid #dbeafe;
+  line-height: 1.18;
+  border-bottom: 1px solid #e5e7eb;
 }
-:global(.dark) .gameRow { border-bottom-color: #374151; }
-.pickSide { min-width: 0; display: flex; align-items: center; gap: 8px; white-space: nowrap; }
-.pickSide:first-child { justify-content: flex-start; }
-.pickSide:nth-of-type(2) { justify-content: space-between; }
-.pickSide span { overflow: hidden; text-overflow: ellipsis; }
+
+.pickSide {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.pickSide:first-child {
+  justify-content: flex-start;
+}
+
+.pickSide:nth-of-type(2) {
+  justify-content: space-between;
+}
+
+.pickSide span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .pickSide input {
   appearance: none;
   -webkit-appearance: none;
-  flex: 0 0 18px;
-  width: 18px;
-  height: 18px;
+  flex: 0 0 19px;
+  width: 19px;
+  height: 19px;
   margin: 0;
-  border: 1.5px solid #1e40af;
-  border-radius: 3px;
+  border: 1.5px solid #333;
+  border-radius: 0;
   background: #fff;
   cursor: pointer;
 }
-.pickSide input:checked { background: #1d4ed8; box-shadow: inset 0 0 0 3px #fff; }
-.versus { text-align: center; color: #2563eb; font-weight: 700; }
-:global(.dark) .versus { color: #93c5fd; }
-.gameTime { text-align: center; white-space: nowrap; font-size: 16px; color: #1e40af; }
-:global(.dark) .gameTime { color: #bfdbfe; }
-.sheetFooter {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  margin: 10px 0 0;
-  font-size: 11px;
-  font-style: italic;
-  color: #4b5563;
+
+.pickSide input:checked {
+  background: #111;
+  box-shadow: inset 0 0 0 3px #fff;
 }
-:global(.dark) .sheetFooter { color: #d1d5db; }
+
+.versus {
+  text-align: center;
+  color: #111;
+}
+
+.gameTime {
+  text-align: center;
+  white-space: nowrap;
+  font-size: 16px;
+  color: #111;
+}
+
+.byeLine {
+  margin: 8px 0 0;
+  color: #444;
+  font-size: 12px;
+  font-style: italic;
+  line-height: 1.35;
+}
+
 .tieBreaker {
-  margin-top: 22px;
-  padding: 16px 18px 18px;
-  border: 2px solid #2563eb;
+  margin-top: 18px;
+  padding: 14px 18px 16px;
+  border: 2px solid #1e3a8a;
   border-radius: 9px;
-  background: #eff6ff;
-  color: #111827;
-  font-family: Arial, sans-serif;
+  background: #fff;
+  color: #111;
+  font-family: Georgia, "Times New Roman", serif;
+  text-align: center;
   break-inside: avoid;
 }
-:global(.dark) .tieBreaker {
-  background: #172554;
-  border-color: #60a5fa;
-  color: #f9fafb;
-}
-.tieBreakerTitle {
-  margin: 0 0 12px;
-  color: #1e3a8a;
-  font-size: 17px;
-  font-weight: 800;
-}
-:global(.dark) .tieBreakerTitle { color: #bfdbfe; }
+
 .playerLine {
   display: flex;
   align-items: baseline;
   gap: 8px;
-  margin-bottom: 13px;
-  font-size: 15px;
-  font-weight: 700;
+  margin: 0 auto 8px;
+  width: min(92%, 680px);
+  font-size: 17px;
+  text-align: left;
 }
+
 .writeLine {
   display: inline-block;
   flex: 1;
   min-width: 150px;
-  height: 24px;
+  height: 22px;
   border-bottom: 1.5px solid currentColor;
 }
+
 .tieBreakerInstruction {
-  margin: 0 0 9px;
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 1.4;
+  margin: 4px 0 8px;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.3;
 }
+
 .tieGame {
-  margin: 0 0 13px;
-  padding: 9px 10px;
-  border: 1px solid #93c5fd;
+  display: inline-block;
+  margin: 0 auto 9px;
+  padding: 7px 22px;
   border-radius: 6px;
-  background: #fff;
-  color: #1e3a8a;
+  background: #1e3a8a;
+  color: #fff;
   text-align: center;
   font-size: 18px;
   font-weight: 800;
 }
-:global(.dark) .tieGame {
-  background: #1f2937;
-  color: #dbeafe;
-  border-color: #3b82f6;
-}
+
 .totalLine {
   display: flex;
   align-items: baseline;
+  justify-content: center;
   flex-wrap: wrap;
   gap: 8px;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 700;
 }
+
 .totalWriteLine {
   display: inline-block;
-  flex: 1;
-  min-width: 190px;
-  height: 27px;
+  flex: 0 1 220px;
+  min-width: 170px;
+  height: 24px;
   border-bottom: 1.5px solid currentColor;
 }
-.message, .error { text-align: center; padding: 18px 6px; font-family: Arial, sans-serif; }
-.error { color: #b91c1c; }
+
+.message,
+.error {
+  text-align: center;
+  padding: 18px 6px;
+  font-family: Arial, sans-serif;
+}
+
+.error {
+  color: #b91c1c;
+}
+
 .helpText {
-  width: min(760px, 100%);
+  width: min(820px, 100%);
   margin: 12px auto 0;
   color: #4b5563;
   font: 12px/1.5 Arial, sans-serif;
 }
-:global(.dark) .helpText { color: #9ca3af; }
 
-@media (max-width: 520px) {
-  .sheet { padding: 12px 12px 16px; }
-  .gameRow { grid-template-columns: minmax(0, 1fr) 19px minmax(0, 1fr) 74px; column-gap: 3px; font-size: 14px; }
-  .pickSide { gap: 5px; }
-  .pickSide input { flex-basis: 15px; width: 15px; height: 15px; }
-  .gameTime { font-size: 13px; }
-  .dayGroup h2 { margin-left: 17px; font-size: 17px; }
-  .columnHeading { grid-template-columns: minmax(0, 1fr) 74px; font-size: 16px; }
-  .tieBreaker { padding: 13px 11px 15px; }
-  .playerLine, .totalLine { font-size: 13px; }
-  .writeLine { min-width: 90px; }
-  .totalWriteLine { min-width: 130px; }
+:global(.dark) .helpText {
+  color: #9ca3af;
 }
-@page { size: letter; margin: 0.35in; }
+
+/* Mobile layout */
+@media (max-width: 620px) {
+  .page {
+    padding: 14px 8px 24px;
+  }
+
+  .toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .actions {
+    width: 100%;
+  }
+
+  .actionButton {
+    flex: 1;
+  }
+
+  .sheet {
+    padding: 14px 10px 16px;
+  }
+
+  .gameRow {
+    grid-template-columns: minmax(0, 1fr) 20px minmax(0, 1fr) 70px;
+    column-gap: 3px;
+    font-size: 14px;
+    min-height: 34px;
+  }
+
+  .pickSide {
+    gap: 5px;
+  }
+
+  .pickSide input {
+    flex-basis: 15px;
+    width: 15px;
+    height: 15px;
+  }
+
+  .gameTime {
+    font-size: 12px;
+  }
+
+  .dayGroup h2 {
+    margin-left: 8px;
+    font-size: 17px;
+  }
+
+  .columnHeading {
+    grid-template-columns: minmax(0, 1fr) 70px;
+    font-size: 14px;
+  }
+
+  .playerLine {
+    width: 100%;
+    font-size: 14px;
+  }
+
+  .tieBreaker {
+    padding: 12px 9px 14px;
+  }
+
+  .tieBreakerInstruction {
+    font-size: 13px;
+  }
+
+  .tieGame {
+    font-size: 15px;
+    padding: 7px 12px;
+  }
+
+  .totalLine {
+    font-size: 13px;
+  }
+
+  .totalWriteLine {
+    min-width: 125px;
+  }
+}
+
+/* Printing: ALWAYS white */
+@page {
+  size: letter;
+  margin: 0.32in;
+}
+
 @media print {
-  :global(html), :global(body) { background: #fff !important; color: #111 !important; }
-  .page { min-height: 0; padding: 0; background: #fff !important; color: #111 !important; }
-  .toolbar, .helpText, .weekPicker { display: none !important; }
+  :global(html),
+  :global(body) {
+    background: #fff !important;
+    color: #111 !important;
+  }
+
+  .page {
+    min-height: 0;
+    padding: 0;
+    background: #fff !important;
+    color: #111 !important;
+  }
+
+  .toolbar,
+  .helpText,
+  .weekPicker {
+    display: none !important;
+  }
+
   .sheet {
     width: 100%;
     max-width: none;
@@ -271,20 +424,50 @@
     background: #fff !important;
     color: #111 !important;
   }
-  .sheetHeader h1, .season, .columnHeading, .dayGroup h2, .versus, .gameTime {
+
+  .sheetHeader h1 {
+    font-size: 40px;
+  }
+
+  .season {
+    font-size: 36px;
+  }
+
+  .columnHeading,
+  .dayGroup h2,
+  .versus,
+  .gameTime {
     color: #111 !important;
   }
-  .dayGroup { break-inside: avoid; }
-  .gameRow { min-height: 31px; border-bottom-color: #ddd; }
-  .pickSide input { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+
+  .dayGroup {
+    break-inside: avoid;
+    margin-bottom: 7px;
+  }
+
+  .gameRow {
+    min-height: 31px;
+    border-bottom-color: #e5e5e5;
+    font-size: 15.5px;
+  }
+
+  .pickSide input {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
   .tieBreaker {
     background: #fff !important;
     color: #111 !important;
     border: 2px solid #111;
     border-radius: 0;
-    margin-top: 16px;
-    padding: 13px 16px;
+    margin-top: 12px;
+    padding: 10px 14px;
   }
-  .tieBreakerTitle, .tieGame { color: #111 !important; }
-  .tieGame { border-color: #777; }
+
+  .tieGame {
+    background: #fff;
+    color: #111;
+    border: 1px solid #777;
+  }
 }

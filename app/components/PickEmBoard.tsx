@@ -79,28 +79,78 @@ const confirmedResults: (string | null)[] = [
 const initialPlayers: Player[] = [
 {
   name: "Carlos",
-  picks: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
-  tiebreaker: 100,
+  picks: ["KC","DET","CHI","CIN","WAS","GB","SF","TB","DEN","PHI","MIN","NE","HOU","SEA"],
+  tiebreaker: 51,
 },
+
 {
   name: "Fay",
-  picks: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
-  tiebreaker: 100,
+  picks: ["LAR","DET","CHI","CIN","WAS","GB","SF","TB","DEN","PHI","MIN","BUF","HOU","SEA"],
+  tiebreaker: 48,
 },
+
 {
   name: "Flash",
-  picks: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
-  tiebreaker: 100,
+  picks: ["LAR","DET","CHI","CIN","WAS","GB","SF","TB","DEN","PHI","MIN","BUF","HOU","SEA"],
+  tiebreaker: 48,
 },
+
 {
   name: "Curt",
-  picks: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
-  tiebreaker: 100,
+  picks: ["LAR","DET","CHI","CIN","WAS","GB","NYG","TB","DEN","PHI","MIN","BUF","HOU","SEA"],
+  tiebreaker: 48,
 },
+
 {
   name: "Sumo",
-  picks: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
-  tiebreaker: 100,
+  picks: ["KC","DET","CHI","CIN","WAS","GB","SF","TB","DEN","PHI","MIN","BUF","HOU","SEA"],
+  tiebreaker: 55,
+},
+
+{
+  name: "ELE",
+  picks: ["KC","DET","JAX","CIN","WAS","GB","SF","TB","DEN","PHI","MIN","BUF","PIT","DAL"],
+  tiebreaker: 55,
+},
+
+{
+  name: "RIOS",
+  picks: ["KC","DET","JAX","CIN","WAS","GB","SF","TB","DEN","PHI","MIN","BUF","HOU","SEA"],
+  tiebreaker: 60,
+},
+
+{
+  name: "Oso",
+  picks: ["KC","DET","JAX","CIN","WAS","GB","SF","TB","DEN","PHI","CAR","BUF","PIT","SEA"],
+  tiebreaker: 53,
+},
+
+{
+  name: "Edgar",
+  picks: ["LAR","DET","CHI","CIN","WAS","GB","SF","TB","DEN","PHI","CAR","BUF","HOU","SEA"],
+  tiebreaker: 52,
+},
+
+{
+  name: "Jacob",
+  picks: ["KC","DET","CHI","CIN","WAS","GB","SF","TB","DEN","PHI","CAR","BUF","HOU","SEA"],
+  tiebreaker: 48,
+},
+
+{
+  name: "Bobby",
+  picks: ["KC","DET","CHI","CIN","WAS","GB","SF","TB","DEN","PHI","MIN","BUF","HOU","SEA"],
+  tiebreaker: 47,
+},
+{
+  name: "Erick E",
+  picks: ["KC","DET","JAX","CIN","WAS","GB","SF","LAC","DEN","ARI","CAR","BUF","HOU","SEA"],
+  tiebreaker: 42,
+},
+{
+  name: "Coop",
+  picks: ["KC","DET","CHI","CIN","TEN","GB","NYG","TB","DEN","PHI","MIN","BUF","HOU","SEA"],
+  tiebreaker: 47,
 },
 ];
 

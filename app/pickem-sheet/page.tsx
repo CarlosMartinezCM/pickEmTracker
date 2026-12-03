@@ -1,8 +1,10 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { toBlob } from "html-to-image";
 import Link from "next/link";
 import styles from "./pickem-sheet.module.css";
+
 
 type ApiMatchup = {
   eventId?: string | null;
@@ -35,26 +37,65 @@ type SheetGame = ApiMatchup & {
 };
 
 const PT = "America/Los_Angeles";
-const FULL_TEAM_NAMES: Record<string, string> = {
-  ARI: "Arizona", ATL: "Atlanta", BAL: "Baltimore", BUF: "Buffalo",
-  CAR: "Carolina", CHI: "Chicago", CIN: "Cincinnati", CLE: "Cleveland",
-  DAL: "Dallas", DEN: "Denver", DET: "Detroit", GB: "Green Bay",
-  HOU: "Houston", IND: "Indianapolis", JAX: "Jacksonville", KC: "Kansas City",
-  LAC: "LA Chargers", LAR: "LA Rams", LV: "Las Vegas", MIA: "Miami",
-  MIN: "Minnesota", NE: "New England", NO: "New Orleans", NYG: "NY Giants",
-  NYJ: "NY Jets", PHI: "Philadelphia", PIT: "Pittsburgh", SF: "San Francisco",
-  SEA: "Seattle", TB: "Tampa Bay", TEN: "Tennessee", WAS: "Washington", WSH: "Washington",
-};
 
-function teamName(name?: string | null, abbr?: string | null) {
-  if (abbr && FULL_TEAM_NAMES[abbr.toUpperCase()]) return FULL_TEAM_NAMES[abbr.toUpperCase()];
-  if (!name) return abbr || "TBD";
-  return name.replace(/\s+(Football Team|Packers|Bears)$/i, "");
+const NFL_TEAMS: Array<{ abbr: string; name: string }> = [
+  { abbr: "ARI", name: "Arizona Cardinals" },
+  { abbr: "ATL", name: "Atlanta Falcons" },
+  { abbr: "BAL", name: "Baltimore Ravens" },
+  { abbr: "BUF", name: "Buffalo Bills" },
+  { abbr: "CAR", name: "Carolina Panthers" },
+  { abbr: "CHI", name: "Chicago Bears" },
+  { abbr: "CIN", name: "Cincinnati Bengals" },
+  { abbr: "CLE", name: "Cleveland Browns" },
+  { abbr: "DAL", name: "Dallas Cowboys" },
+  { abbr: "DEN", name: "Denver Broncos" },
+  { abbr: "DET", name: "Detroit Lions" },
+  { abbr: "GB", name: "Green Bay Packers" },
+  { abbr: "HOU", name: "Houston Texans" },
+  { abbr: "IND", name: "Indianapolis Colts" },
+  { abbr: "JAX", name: "Jacksonville Jaguars" },
+  { abbr: "KC", name: "Kansas City Chiefs" },
+  { abbr: "LAC", name: "Los Angeles Chargers" },
+  { abbr: "LAR", name: "Los Angeles Rams" },
+  { abbr: "LV", name: "Las Vegas Raiders" },
+  { abbr: "MIA", name: "Miami Dolphins" },
+  { abbr: "MIN", name: "Minnesota Vikings" },
+  { abbr: "NE", name: "New England Patriots" },
+  { abbr: "NO", name: "New Orleans Saints" },
+  { abbr: "NYG", name: "New York Giants" },
+  { abbr: "NYJ", name: "New York Jets" },
+  { abbr: "PHI", name: "Philadelphia Eagles" },
+  { abbr: "PIT", name: "Pittsburgh Steelers" },
+  { abbr: "SF", name: "San Francisco 49ers" },
+  { abbr: "SEA", name: "Seattle Seahawks" },
+  { abbr: "TB", name: "Tampa Bay Buccaneers" },
+  { abbr: "TEN", name: "Tennessee Titans" },
+  { abbr: "WAS", name: "Washington Commanders" },
+];
+
+function fullTeamName(name?: string | null, abbr?: string | null) {
+  // ESPN normally supplies displayName. The fallback map ensures complete city/team
+  // names when it only supplies an abbreviation or a shortened name.
+  const normalized = (abbr || "").toUpperCase();
+  const fallback = NFL_TEAMS.find((team) => team.abbr === normalized)?.name;
+  if (name && /\s/.test(name.trim())) return name.trim();
+  return fallback || name?.trim() || "TBD";
+}
+
+function teamAbbr(name?: string | null, abbr?: string | null) {
+  if (abbr?.trim()) return abbr.trim().toUpperCase();
+  const normalizedName = (name || "").toLowerCase();
+  const match = NFL_TEAMS.find((team) => team.name.toLowerCase() === normalizedName);
+  return match?.abbr || "TBD";
 }
 
 function getDateParts(date: Date) {
   const parts = new Intl.DateTimeFormat("en-US", {
-    timeZone: PT, weekday: "long", month: "short", day: "numeric", year: "numeric",
+    timeZone: PT,
+    weekday: "long",
+    month: "short",
+    day: "numeric",
+    year: "numeric",
   }).formatToParts(date);
   const get = (type: string) => parts.find((part) => part.type === type)?.value ?? "";
   return {
@@ -65,7 +106,10 @@ function getDateParts(date: Date) {
 
 function timePT(date: Date) {
   return new Intl.DateTimeFormat("en-US", {
-    timeZone: PT, hour: "numeric", minute: "2-digit", hour12: true,
+    timeZone: PT,
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: true,
   }).format(date).toLowerCase();
 }
 
@@ -86,12 +130,25 @@ export default function PickemSheetPage() {
   const [payload, setPayload] = useState<SeasonSchedulePayload | null>(null);
   const [selectedWeek, setSelectedWeek] = useState<number>(0);
   const [loading, setLoading] = useState(true);
+  const [refreshing, setRefreshing] = useState(false);
+  const [lastRefreshed, setLastRefreshed] = useState<Date | null>(null);
   const [error, setError] = useState("");
   const [checked, setChecked] = useState<Record<string, boolean>>({});
+  const [downloadingImage, setDownloadingImage] = useState(false);
+  const [imageError, setImageError] = useState("");
+  const sheetRef = useRef<HTMLElement>(null);
+  const hasLoadedRef = useRef(false);
 
   const loadSchedule = useCallback(async () => {
+    const isInitialLoad = !hasLoadedRef.current;
+    if (isInitialLoad) setLoading(true);
+    else setRefreshing(true);
+
     try {
-      const response = await fetch("/api/season-schedule", { cache: "no-store" });
+      // The timestamp also prevents an intermediary from reusing an old URL response.
+      const response = await fetch(`/api/season-schedule?refresh=${Date.now()}`, {
+        cache: "no-store",
+      });
       if (!response.ok) {
         const failure = await response.json().catch(() => null);
         throw new Error(failure?.error || `Season schedule request failed (${response.status})`);
@@ -108,10 +165,13 @@ export default function PickemSheetPage() {
         return getSuggestedWeek(data.weeks ?? []);
       });
       setError("");
+      setLastRefreshed(new Date());
     } catch (err) {
       setError(err instanceof Error ? err.message : "Unable to load the full NFL season schedule.");
     } finally {
       setLoading(false);
+      setRefreshing(false);
+      hasLoadedRef.current = true;
     }
   }, []);
 
@@ -120,6 +180,42 @@ export default function PickemSheetPage() {
     const timer = window.setInterval(() => void loadSchedule(), 30 * 60 * 1000);
     return () => window.clearInterval(timer);
   }, [loadSchedule]);
+
+  const downloadSheetImage = useCallback(async () => {
+    const sheet = sheetRef.current;
+    if (!sheet) return;
+
+    setDownloadingImage(true);
+    setImageError("");
+
+    try {
+      await document.fonts.ready;
+      const blob = await toBlob(sheet, {
+        cacheBust: true,
+        backgroundColor: "#ffffff",
+        pixelRatio: 2,
+        width: sheet.scrollWidth,
+        height: sheet.scrollHeight,
+        style: { margin: "0", boxShadow: "none" },
+      });
+
+      if (!blob) throw new Error("Image generation returned an empty file.");
+
+      const imageUrl = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = imageUrl;
+      link.download = `NFL-Pickem-Week-${selectedWeek}.png`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(imageUrl), 2000);
+    } catch (err) {
+      console.error("Pick’em sheet image download failed:", err);
+      setImageError("Unable to create the image. Please try again or use Print / Save PDF.");
+    } finally {
+      setDownloadingImage(false);
+    }
+  }, [selectedWeek]);
 
   const selectedSchedule = useMemo(
     () => payload?.weeks?.find((week) => week.week === selectedWeek),
@@ -132,7 +228,13 @@ export default function PickemSheetPage() {
       .map((game) => {
         const kickoff = new Date(game.date as string);
         const day = getDateParts(kickoff);
-        return { ...game, kickoff, dayKey: day.key, dayLabel: day.label, timeLabel: timePT(kickoff) };
+        return {
+          ...game,
+          kickoff,
+          dayKey: day.key,
+          dayLabel: day.label,
+          timeLabel: timePT(kickoff),
+        };
       })
       .filter((game) => !Number.isNaN(game.kickoff.getTime()))
       .sort((a, b) => a.kickoff.getTime() - b.kickoff.getTime());
@@ -147,27 +249,57 @@ export default function PickemSheetPage() {
     return Array.from(map.values());
   }, [games]);
 
-  // The last scheduled kickoff of the selected week is used for the MNF
-  // tiebreaker prompt, which also covers weeks when the final game is shifted.
-  const mondayNightGame = games.length > 0 ? games[games.length - 1] : null;
+  const byeTeams = useMemo(() => {
+    const playing = new Set(
+      games.flatMap((game) => [
+        teamAbbr(game.awayTeam, game.awayAbbr),
+        teamAbbr(game.homeTeam, game.homeAbbr),
+      ])
+    );
+    return NFL_TEAMS.filter((team) => !playing.has(team.abbr));
+  }, [games]);
 
-  const handlePrint = () => window.print();
+  // The final scheduled game in kickoff order supplies the tiebreaker matchup.
+  const mondayNightGame = games.length > 0 ? games[games.length - 1] : null;
 
   return (
     <main className={styles.page}>
       <div className={styles.toolbar}>
         <Link href="/" className={styles.navLink}>← Back to Pick’ems</Link>
         <div className={styles.actions}>
-          <button type="button" onClick={() => void loadSchedule()} className={styles.actionButton}>
-            ↻ Refresh Season
+          <button
+            type="button"
+            onClick={() => void loadSchedule()}
+            className={styles.actionButton}
+            disabled={refreshing || loading}
+            aria-live="polite"
+          >
+            {refreshing ? "Refreshing…" : "↻ Refresh Season"}
           </button>
-          <button type="button" onClick={handlePrint} className={styles.actionButton}>
+          <button
+            type="button"
+            onClick={() => void downloadSheetImage()}
+            className={styles.actionButton}
+            disabled={downloadingImage || loading || games.length === 0}
+          >
+            {downloadingImage ? "Creating Image…" : "↓ Download Image"}
+          </button>
+          <button type="button" onClick={() => window.print()} className={styles.actionButton}>
             Print / Save PDF
           </button>
         </div>
       </div>
 
-      <section className={styles.sheet} aria-label="Printable NFL pick sheet">
+      <div className={styles.helpText} aria-live="polite">
+        {refreshing
+          ? "Checking ESPN for the latest season schedule…"
+          : lastRefreshed
+            ? `Schedule checked: ${lastRefreshed.toLocaleTimeString([], { hour: "numeric", minute: "2-digit", second: "2-digit" })}`
+            : "Schedule has not been refreshed yet."}
+      </div>
+      {imageError && <p className={styles.error} role="alert">{imageError}</p>}
+
+      <section ref={sheetRef} className={styles.sheet} aria-label="Printable NFL pick sheet">
         <header className={styles.sheetHeader}>
           <h1>WEEK {selectedWeek || "—"} PICK SHEET</h1>
           <div className={styles.season}>{payload?.season ?? "NFL"}</div>
@@ -187,7 +319,7 @@ export default function PickemSheetPage() {
               </option>
             ))}
           </select>
-          
+          <span>{payload?.totalGames ?? 0} season games loaded</span>
         </div>
 
         {loading && <p className={styles.message}>Loading all 18 weeks of the NFL schedule…</p>}
@@ -199,7 +331,7 @@ export default function PickemSheetPage() {
         {games.length > 0 && (
           <>
             <div className={styles.columnHeading}>
-              <span />
+              <span>MATCHUPS</span>
               <strong>TIME (PT)</strong>
             </div>
 
@@ -210,26 +342,30 @@ export default function PickemSheetPage() {
                   const key = game.eventId || `${game.awayAbbr}-${game.homeAbbr}-${game.date}`;
                   return (
                     <div className={styles.gameRow} key={key}>
-                      <label className={styles.pickSide} aria-label={`Pick ${teamName(game.awayTeam, game.awayAbbr)}`}>
+                      <label className={styles.pickSide} aria-label={`Pick ${fullTeamName(game.awayTeam, game.awayAbbr)}`}>
                         <input
                           type="checkbox"
                           checked={!!checked[`${key}-away`]}
                           onChange={(event) => setChecked((old) => ({
-                            ...old, [`${key}-away`]: event.target.checked,
+                            ...old,
+                            [`${key}-away`]: event.target.checked,
+                            [`${key}-home`]: event.target.checked ? false : old[`${key}-home`],
                           }))}
                         />
-                        <span>{teamName(game.awayTeam, game.awayAbbr)}</span>
+                        <span>{fullTeamName(game.awayTeam, game.awayAbbr)}</span>
                       </label>
 
                       <span className={styles.versus}>at</span>
 
-                      <label className={styles.pickSide} aria-label={`Pick ${teamName(game.homeTeam, game.homeAbbr)}`}>
-                        <span>{teamName(game.homeTeam, game.homeAbbr)}</span>
+                      <label className={styles.pickSide} aria-label={`Pick ${fullTeamName(game.homeTeam, game.homeAbbr)}`}>
+                        <span>{fullTeamName(game.homeTeam, game.homeAbbr)}</span>
                         <input
                           type="checkbox"
                           checked={!!checked[`${key}-home`]}
                           onChange={(event) => setChecked((old) => ({
-                            ...old, [`${key}-home`]: event.target.checked,
+                            ...old,
+                            [`${key}-home`]: event.target.checked,
+                            [`${key}-away`]: event.target.checked ? false : old[`${key}-away`],
                           }))}
                         />
                       </label>
@@ -243,38 +379,37 @@ export default function PickemSheetPage() {
               </section>
             ))}
 
-            <footer className={styles.sheetFooter}>
-              <span>Pick one team in each matchup.</span>
-              <span>* Times subject to change</span>
-            </footer>
-
-            {mondayNightGame && (
-              <section className={styles.tieBreaker} aria-label="Monday Night Football tiebreaker">
-                <h2 className={styles.tieBreakerTitle}>Monday Night Football — TieBreaker</h2>
-
-                <div className={styles.playerLine}>
-                  <span>Player Name:</span>
-                  <span className={styles.writeLine} aria-hidden="true" />
-                </div>
-
-                <p className={styles.tieBreakerInstruction}>
-                  TieBreaker: Total points scored in the Monday Night Football game!
-                </p>
-
-                <div className={styles.tieGame}>
-                  Game: {teamName(mondayNightGame.awayTeam, mondayNightGame.awayAbbr)} @{" "}
-                  {teamName(mondayNightGame.homeTeam, mondayNightGame.homeAbbr)}
-                </div>
-
-                <div className={styles.totalLine}>
-                  <span>
-                    ({teamName(mondayNightGame.awayTeam, mondayNightGame.awayAbbr)} +{" "}
-                    {teamName(mondayNightGame.homeTeam, mondayNightGame.homeAbbr)} total points scored):
-                  </span>
-                  <span className={styles.totalWriteLine} aria-hidden="true" />
-                </div>
-              </section>
+            {byeTeams.length > 0 && (
+              <p className={styles.byeLine}>
+                <strong>Byes:</strong> {byeTeams.map((team) => team.name).join(", ")}
+              </p>
             )}
+
+            <section className={styles.tieBreaker} aria-label="Monday Night Football tiebreaker">
+              <div className={styles.playerLine}>
+                <strong>Player Name:</strong>
+                <span className={styles.writeLine} aria-hidden="true" />
+              </div>
+
+              <p className={styles.tieBreakerInstruction}>
+                TieBreaker: Total points scored on the Monday Night Football Game!
+              </p>
+
+              <div className={styles.tieGame}>
+                TieBreaker Game: {mondayNightGame
+                  ? `${teamAbbr(mondayNightGame.awayTeam, mondayNightGame.awayAbbr)} @ ${teamAbbr(mondayNightGame.homeTeam, mondayNightGame.homeAbbr)}`
+                  : "TBD"}
+              </div>
+
+              <div className={styles.totalLine}>
+                <strong>
+                  ({mondayNightGame
+                    ? `${teamAbbr(mondayNightGame.awayTeam, mondayNightGame.awayAbbr)} + ${teamAbbr(mondayNightGame.homeTeam, mondayNightGame.homeAbbr)}`
+                    : "AWAY + HOME"} total points scored):
+                </strong>
+                <span className={styles.totalWriteLine} aria-hidden="true" />
+              </div>
+            </section>
           </>
         )}
       </section>
