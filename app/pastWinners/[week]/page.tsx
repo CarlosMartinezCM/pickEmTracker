@@ -22,7 +22,7 @@ type CurrentWinner = {
 
 const currentWinners: CurrentWinner[] = [
   { week: 13, winner: "CarlosComish_W13_2026" },
-  { week: 12, winner: "n.." },
+  { week: 12, winner: "ELE_W2_2026" },
   { week: 11, winner: "EdgarB_W11_2026" },
   { week: 10, winner: "Jacob_W10_2026" },
   { week: 9, winner: "NikGo_W9_2026" },
