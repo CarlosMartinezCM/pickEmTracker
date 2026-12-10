@@ -122,6 +122,31 @@ const initialPlayers: Player[] = [
     picks: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
     tiebreaker: 100,
   },
+  {
+    name: "Bobby",
+    picks: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+    tiebreaker: 100,
+  },
+  {
+    name: "ELE",
+    picks: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+    tiebreaker: 100,
+  },
+  {
+    name: "Rios",
+    picks: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+    tiebreaker: 100,
+  },
+  {
+    name: "Flash",
+    picks: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+    tiebreaker: 100,
+  },
+  {
+    name: "Jacob",
+    picks: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+    tiebreaker: 100,
+  },
 ];
 
 // Helper: calculate correct/wrong
