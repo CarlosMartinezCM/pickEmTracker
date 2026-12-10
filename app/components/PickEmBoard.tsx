@@ -78,75 +78,94 @@ const confirmedResults: (string | null)[] = [
 // Week 14 2026
 const initialPlayers: Player[] = [
 {
-    name: "Carlos",
-    picks: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
-    tiebreaker: 100,
-  },
-  {
-    name: "Curt",
-    picks: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
-    tiebreaker: 100,
-  },
-  {
-    name: "Sumo",
-    picks: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
-    tiebreaker: 100,
-  },
-  {
-    name: "Fay",
-    picks: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
-    tiebreaker: 100,
-  },
-  {
-    name: "Oso",
-    picks: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
-    tiebreaker: 100,
-  },
-  {
-    name: "NikGo",
-    picks: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
-    tiebreaker: 100,
-  },
-  {
-    name: "Edgar V",
-    picks: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
-    tiebreaker: 100,
-  },
-  {
-    name: "Edgar B",
-    picks: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
-    tiebreaker: 100,
-  },
-  {
-    name: "Yolo",
-    picks: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
-    tiebreaker: 100,
-  },
-  {
-    name: "Bobby",
-    picks: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
-    tiebreaker: 100,
-  },
-  {
-    name: "ELE",
-    picks: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
-    tiebreaker: 100,
-  },
-  {
-    name: "Rios",
-    picks: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
-    tiebreaker: 100,
-  },
-  {
-    name: "Flash",
-    picks: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
-    tiebreaker: 100,
-  },
-  {
-    name: "Jacob",
-    picks: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
-    tiebreaker: 100,
-  },
+  name: "Carlos",
+  picks: ["NE","CLE","DET","CHI","DEN","PHI","HOU","CAR","BAL","LV","KC","LAR","SEA","GB","JAX"],
+  tiebreaker: 40,
+},
+
+{
+  name: "Curt",
+  picks: ["MIN","CLE","DET","CHI","DEN","PHI","HOU","CAR","TB","LV","CIN","SF","SEA","GB","JAX"],
+  tiebreaker: 38,
+},
+
+{
+  name: "Sumo",
+  picks: ["MIN","CLE","DET","CHI","DEN","PHI","HOU","NO","TB","LV","KC","SF","SEA","BUF","JAX"],
+  tiebreaker: 42,
+},
+
+{
+  name: "Fay",
+  picks: ["MIN","CLE","DET","CHI","DEN","PHI","HOU","CAR","TB","LV","CIN","SF","SEA","BUF","JAX"],
+  tiebreaker: 48,
+},
+
+{
+  name: "Oso",
+  picks: ["MIN","CLE","DET","CHI","DEN","PHI","HOU","CAR","TB","LV","CIN","SF","SEA","BUF","JAX"],
+  tiebreaker: 53,
+},
+
+{
+  name: "NikGo",
+  picks: ["MIN","CLE","DET","CHI","DEN","PHI","WAS","CAR","TB","LV","KC","SF","SEA","BUF","JAX"],
+  tiebreaker: 43,
+},
+
+{
+  name: "Edgar V",
+  picks: ["MIN","CLE","DET","CHI","DEN","PHI","WAS","CAR","BAL","LV","CIN","SF","SEA","BUF","PIT"],
+  tiebreaker: 43,
+},
+
+{
+  name: "Edgar B",
+  picks: ["MIN","CLE","DET","CHI","DEN","IND","HOU","CAR","TB","LAC","KC","SF","SEA","BUF","JAX"],
+  tiebreaker: 41,
+},
+
+{
+  name: "Yolo",
+  picks: ["MIN","CLE","DET","CHI","DEN","PHI","WAS","CAR","TB","LV","KC","SF","SEA","BUF","JAX"],
+  tiebreaker: 44,
+},
+
+{
+  name: "Bobby",
+  picks: ["MIN","CLE","DET","CHI","DEN","PHI","HOU","CAR","BAL","LV","KC","SF","SEA","BUF","JAX"],
+  tiebreaker: 42,
+},
+
+{
+  name: "ELE",
+  picks: ["MIN","CLE","DET","CHI","DEN","PHI","HOU","CAR","TB","LV","KC","SF","SEA","BUF","PIT"],
+  tiebreaker: 47,
+},
+
+{
+  name: "Rios",
+  picks: ["MIN","CLE","DET","CHI","DEN","IND","HOU","CAR","BAL","LV","KC","SF","SEA","BUF","JAX"],
+  tiebreaker: 38,
+},
+
+{
+  name: "Flash",
+  picks: ["MIN","CLE","DET","CHI","DEN","PHI","HOU","CAR","TB","LV","CIN","SF","SEA","BUF","JAX"],
+  tiebreaker: 36,
+},
+
+{
+  name: "Jacob",
+  picks: ["MIN","CLE","DET","CHI","DEN","PHI","HOU","CAR","TB","LV","CIN","SF","SEA","BUF","JAX"],
+  tiebreaker: 52,
+},
+
+{
+  name: "Erick E",
+  picks: ["MIN","CLE","DET","CHI","DEN","PHI","HOU","CAR","BAL","LV","KC","SF","SEA","BUF","JAX"],
+  tiebreaker: 42,
+},
 ];
 
 // Helper: calculate correct/wrong
