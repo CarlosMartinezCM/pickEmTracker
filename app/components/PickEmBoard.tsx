@@ -77,77 +77,11 @@ const confirmedResults: (string | null)[] = [
 
 // Week 17 2026
 const initialPlayers: Player[] = [
-{
-    name: "Carlos",
-    picks: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
-    tiebreaker: 100,
-  },
-  {
-    name: "Curt",
-    picks: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
-    tiebreaker: 100,
-  },
-  {
-    name: "Coop",
-    picks: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
-    tiebreaker: 100,
-  },
-  {
-    name: "Fay",
-    picks: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
-    tiebreaker: 100,
-  },
-  {
-    name: "Oso",
-    picks: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
-    tiebreaker: 100,
-  },
-  {
-    name: "ELE",
-    picks: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
-    tiebreaker: 100,
-  },
-  {
-    name: "Edgar B",
-    picks: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
-    tiebreaker: 100,
-  },
-  {
-    name: "RIOS",
-    picks: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
-    tiebreaker: 100,
-  },
-  {
-    name: "Jesus M",
-    picks: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
-    tiebreaker: 100,
-  },
-  {
-    name: "Sumo",
-    picks: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
-    tiebreaker: 100,
-  },
-  {
-    name: "Bobby",
-    picks: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
-    tiebreaker: 100,
-  },
-  {
-    name: "Flash",
-    picks: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
-    tiebreaker: 100,
-  },
-  {
-    name: "NikGo",
-    picks: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
-    tiebreaker: 100,
-  },
 
-  /**
 {
   name: "Carlos",
   picks: ["CIN","WAS","KC","NO","CLE","DAL","TEN","BUF","MIN","LAR","CAR","LV","CHI","SF","NE","GB"],
-  tiebreaker: 41,
+  tiebreaker: 46,
 },
 
 {
@@ -221,7 +155,11 @@ const initialPlayers: Player[] = [
   picks: ["CIN","JAX","KC","NO","CLE","NYG","PIT","BUF","MIN","LAR","SEA","LV","DET","SF","DEN","HOU"],
   tiebreaker: 43,
 },
-*/
+{
+  name: "Jacob",
+  picks: ["CIN","JAX","KC","NO","CLE","DAL","PIT","BUF","MIN","LAR","SEA","LV","DET","SF","DEN","GB"],
+  tiebreaker: 61,
+},
 ];
 
 // Helper: calculate correct/wrong
