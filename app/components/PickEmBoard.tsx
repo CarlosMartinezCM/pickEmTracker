@@ -77,8 +77,7 @@ const confirmedResults: (string | null)[] = [
 
 // Week 17 2026
 const initialPlayers: Player[] = [
-
-  {
+{
     name: "Carlos",
     picks: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
     tiebreaker: 100,
@@ -108,6 +107,121 @@ const initialPlayers: Player[] = [
     picks: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
     tiebreaker: 100,
   },
+  {
+    name: "Edgar B",
+    picks: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+    tiebreaker: 100,
+  },
+  {
+    name: "RIOS",
+    picks: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+    tiebreaker: 100,
+  },
+  {
+    name: "Jesus M",
+    picks: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+    tiebreaker: 100,
+  },
+  {
+    name: "Sumo",
+    picks: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+    tiebreaker: 100,
+  },
+  {
+    name: "Bobby",
+    picks: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+    tiebreaker: 100,
+  },
+  {
+    name: "Flash",
+    picks: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+    tiebreaker: 100,
+  },
+  {
+    name: "NikGo",
+    picks: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+    tiebreaker: 100,
+  },
+
+  /**
+{
+  name: "Carlos",
+  picks: ["CIN","WAS","KC","NO","CLE","DAL","TEN","BUF","MIN","LAR","CAR","LV","CHI","SF","NE","GB"],
+  tiebreaker: 41,
+},
+
+{
+  name: "Curt",
+  picks: ["CIN","JAX","KC","NO","CLE","NYG","PIT","BUF","MIN","TB","SEA","LV","CHI","SF","DEN","GB"],
+  tiebreaker: 42,
+},
+
+{
+  name: "Coop",
+  picks: ["CIN","JAX","KC","NO","IND","DAL","PIT","BUF","MIN","LAR","SEA","LV","CHI","SF","DEN","GB"],
+  tiebreaker: 41,
+},
+
+{
+  name: "Fay",
+  picks: ["CIN","WAS","KC","NO","CLE","DAL","PIT","BUF","MIN","LAR","SEA","LV","DET","SF","DEN","GB"],
+  tiebreaker: 48,
+},
+
+{
+  name: "Oso",
+  picks: ["CIN","JAX","KC","NO","CLE","DAL","PIT","BUF","MIN","LAR","SEA","ARI","DET","SF","DEN","GB"],
+  tiebreaker: 53,
+},
+
+{
+  name: "ELE",
+  picks: ["CIN","WAS","KC","NO","CLE","NYG","PIT","BUF","MIN","LAR","SEA","LV","DET","SF","DEN","GB"],
+  tiebreaker: 47,
+},
+
+{
+  name: "Edgar B",
+  picks: ["CIN","JAX","KC","NO","CLE","NYG","TEN","BUF","MIN","LAR","SEA","LV","CHI","SF","DEN","GB"],
+  tiebreaker: 43,
+},
+
+{
+  name: "RIOS",
+  picks: ["CIN","JAX","KC","ATL","CLE","DAL","PIT","BUF","MIN","LAR","SEA","LV","CHI","SF","NE","GB"],
+  tiebreaker: 48,
+},
+
+{
+  name: "Jesus M",
+  picks: ["CIN","JAX","KC","NO","CLE","DAL","TEN","BUF","MIN","LAR","SEA","LV","CHI","SF","DEN","GB"],
+  tiebreaker: 41,
+},
+
+{
+  name: "Sumo",
+  picks: ["CIN","JAX","KC","NO","CLE","DAL","TEN","BUF","MIN","LAR","SEA","LV","CHI","SF","DEN","GB"],
+  tiebreaker: 42,
+},
+
+{
+  name: "Bobby",
+  picks: ["CIN","JAX","KC","NO","CLE","DAL","PIT","BUF","MIN","LAR","SEA","LV","CHI","SF","DEN","GB"],
+  tiebreaker: 42,
+},
+
+{
+  name: "Flash",
+  picks: ["CIN","JAX","KC","NO","CLE","NYG","PIT","BUF","MIN","LAR","SEA","LV","CHI","SF","DEN","GB"],
+  tiebreaker: 48,
+},
+
+{
+  name: "NikGo",
+  picks: ["CIN","JAX","KC","NO","CLE","NYG","PIT","BUF","MIN","LAR","SEA","LV","DET","SF","DEN","HOU"],
+  tiebreaker: 43,
+},
+*/
 ];
 
 // Helper: calculate correct/wrong
